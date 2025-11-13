@@ -41,6 +41,9 @@ function App() {
         >
           Learn React
         </a>
+        <p>
+          Open the dashboard: <a className="App-link" href="#/dashboard">#/dashboard</a>
+        </p>
       </header>
     </div>
   );
