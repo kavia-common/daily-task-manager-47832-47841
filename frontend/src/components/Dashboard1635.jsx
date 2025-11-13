@@ -144,7 +144,7 @@ export default function Dashboard1635() {
                 <div className="tasks-tabs">
                   <div className="tab active">To-Do</div>
                   <div className="tab-status">
-                    <span className="status-dot" />
+                    <span className="status-dot"></span>
                     <img className="status-badge" src="/assets/figmaimages/figma_image_318_1832.svg" alt="Pending" />
                   </div>
                 </div>
