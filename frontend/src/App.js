@@ -1,50 +1,24 @@
-import React, { useState, useEffect } from 'react';
-import logo from './logo.svg';
+import React from 'react';
 import './App.css';
+import TodoApp from './components/TodoApp';
 
 // PUBLIC_INTERFACE
 function App() {
-  const [theme, setTheme] = useState('light');
-
-  // Effect to apply theme to document element
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
-
-  // PUBLIC_INTERFACE
-  const toggleTheme = () => {
-    setTheme(prevTheme => prevTheme === 'light' ? 'dark' : 'light');
-  };
-
+  /**
+   * Render the TodoApp at the root. The index.js RouterSwitch maintains the dashboard route.
+   * A subtle link to the dashboard is retained for navigation.
+   */
   return (
-    <div className="App">
-      <header className="App-header">
-        <button 
-          className="theme-toggle" 
-          onClick={toggleTheme}
-          aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-        >
-          {theme === 'light' ? '🌙 Dark' : '☀️ Light'}
-        </button>
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <p>
-          Current theme: <strong>{theme}</strong>
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-        <p>
-          Open the dashboard: <a className="App-link" href="#/dashboard">#/dashboard</a>
-        </p>
-      </header>
+    <div className="App" style={{ background: 'var(--bg-primary, #ffffff)' }}>
+      <a
+        href="#/dashboard"
+        className="App-link"
+        style={{ position: 'fixed', top: 12, right: 12, fontSize: 12, opacity: 0.8 }}
+        aria-label="Open dashboard preview screen"
+      >
+        Go to dashboard
+      </a>
+      <TodoApp />
     </div>
   );
 }
